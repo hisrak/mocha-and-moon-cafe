@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!--
+  MOCHA & MOON - index.html
+  Page structure (top to bottom):
+    1. Page setup (head)      6. About            11. Reviews slider
+    2. Icons (SVG sprite)     7. Featured         12. Reserve (booking form)
+    3. Intro animation        8. Menu             13. Footer
+    4. Progress bar           9. Gallery          14. Image editor + toast
+    5. Header, Hero, Marquee  10. (Gallery ends)  15. Script
+  Each section below has a START and END comment.
+-->
+<html lang="en">
+<head>
+  <!-- ===== 1. PAGE SETUP | START: title, fonts, stylesheet ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mocha &amp; Moon | Café &amp; Bakery in Karachi</title>
+  <meta name="description" content="Mocha & Moon is a late-night café and bakery in Karachi serving fresh coffee, karak chai and homemade bakes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Small icon shown in the browser tab (made from your logo) -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <!-- Tells CSS that JavaScript is available (the intro animation needs it) -->
+  <script>document.documentElement.className = 'js';</script>
+  <!-- ===== 1. PAGE SETUP | END ===== -->
+</head>
+<body>
+
+<!-- ===== 2. ICONS | START: small SVG icons, reused with <use href="#i-name"> ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+</svg>
+<!-- ===== 2. ICONS | END ===== -->
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===== 3. INTRO ANIMATION | START: dark screen, your logo pops in, the name appears letter by letter (letters are added by script.js), then the screen slides up ===== -->
+<div class="intro" id="intro" aria-hidden="true">
+  <img class="intro-logo" src="images/logo-mark.png" alt="" width="140" height="140">
+  <p class="intro-name" id="introName"></p>
+  <span class="intro-bar"></span>
+  <span class="intro-sub">Café &amp; Bakery</span>
+</div>
+<!-- ===== 3. INTRO ANIMATION | END ===== -->
+
+<!-- ===== 4. PROGRESS BAR | START: thin line at the top that grows as you scroll ===== -->
+<div class="progress" id="progress"></div>
+<!-- ===== 4. PROGRESS BAR | END ===== -->
+
+<!-- ===== 5a. HEADER | START: floating logo + navigation bar ===== -->
+<header class="site-header" id="header">
+  <div class="bar">
+    <!-- Logo: round badge (images/logo-mark.png) + name -->
+    <a class="logo" href="#home"><img class="logo-mark" src="images/logo-mark.png" alt="" width="40" height="40"><span class="logo-text">Mocha<span>&amp;</span>Moon</span></a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a>
+      <a class="btn btn-blue nav-cta" href="#reserve">Book a table</a>
+    </nav>
+    <!-- Menu button (only visible on phones) -->
+    <button class="burger" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><span></span><span></span></button>
+  </div>
+</header>
+<!-- ===== 5a. HEADER | END ===== -->
+
+<main id="main">
+
+  <!-- ===== 5b. HERO | START: first screen - headline, buttons and photo collage ===== -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="eyebrow">Café &amp; Bakery &middot; Karachi</p>
+      <h1>Slow coffee for <span class="mark">long evenings.</span></h1>
+      <p class="lead">Small-batch coffee, karak chai and bakes made every morning, in a calm corner of the city. Open until midnight.</p>
+      <div class="btns">
+        <a class="btn btn-dark" href="#menu">Explore menu <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="#reserve">Reserve a table</a>
+      </div>
+    </div>
+    <!-- Photos: .ph = image slot. data-label = file name inside the images folder -->
+    <div class="collage">
+      <figure class="ph arch" data-label="images/hero-1.jpg"><img src="images/hero-1.jpg" width="640" height="800" alt="Cappuccino on a wooden café table" onerror="this.remove()"></figure>
+      <figure class="ph circle" data-label="images/hero-2.jpg"><img src="images/hero-2.jpg" width="320" height="320" alt="Latte art in a black cup" loading="lazy" onerror="this.remove()"></figure>
+      <p class="badge b1"><strong>Open till midnight</strong>Seven days a week</p>
+      <p class="badge b2"><strong>Fresh bakes</strong>Out of the oven daily</p>
+    </div>
+  </section>
+  <!-- ===== 5b. HERO | END ===== -->
+
+  <!-- ===== 5c. MARQUEE | START: scrolling strip of words (decoration only) ===== -->
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Espresso</span><span>Karak chai</span><span>Croissants</span><span>Cold brew</span><span>Brownies</span><span>Espresso</span><span>Karak chai</span><span>Croissants</span><span>Cold brew</span><span>Brownies</span></div></div>
+  <!-- ===== 5c. MARQUEE | END ===== -->
+
+  <!-- ===== 6. ABOUT | START: two photos + short story + 3 points ===== -->
+  <section class="about" id="about">
+    <div class="about-imgs reveal">
+      <figure class="ph a1" data-label="images/about-1.jpg"><img src="images/about-1.jpg" width="560" height="700" alt="Mocha &amp; Moon cup and cookie on a café table" loading="lazy" onerror="this.remove()"></figure>
+      <figure class="ph a2" data-label="images/about-2.jpg"><img src="images/about-2.jpg" width="360" height="360" alt="Takeaway coffee and a fresh croissant" loading="lazy" onerror="this.remove()"></figure>
+    </div>
+    <article class="reveal">
+      <p class="eyebrow">About us</p>
+      <h2>More than just a café</h2>
+      <p>Mocha &amp; Moon is a neighbourhood café where good food, great coffee and warm conversations come together. We keep things simple: honest ingredients, beautiful spaces and time to enjoy both.</p>
+      <ol class="points">
+        <li><b>01</b><span><strong>Small-batch roasting</strong>Fresh beans every week.</span></li>
+        <li><b>02</b><span><strong>Baked every morning</strong>Made in our own kitchen.</span></li>
+        <li><b>03</b><span><strong>Open late</strong>A quiet table after dark.</span></li>
+      </ol>
+    </article>
+  </section>
+  <!-- ===== 6. ABOUT | END ===== -->
+
+  <!-- ===== 7. FEATURED | START: 3 highlighted items (tiles are created by script.js from the MENU list) ===== -->
+  <section class="featured" aria-labelledby="featT">
+    <p class="eyebrow reveal">Handpicked</p>
+    <h2 id="featT" class="reveal">Featured today</h2>
+    <div class="bento" id="featured"></div>
+  </section>
+  <!-- ===== 7. FEATURED | END ===== -->
+
+  <!-- ===== 8. MENU | START: category buttons + menu cards (cards are created by script.js) ===== -->
+  <section class="menu" id="menu">
+    <div class="menu-head reveal">
+      <div><p class="eyebrow">Freshly brewed. Carefully made.</p><h2>Our menu</h2></div>
+      <div class="tabs" role="group" aria-label="Filter menu">
+        <button class="tab active" data-filter="coffee" aria-pressed="true">Coffee</button>
+        <button class="tab" data-filter="beverages" aria-pressed="false">Beverages</button>
+        <button class="tab" data-filter="food" aria-pressed="false">Food</button>
+        <button class="tab" data-filter="desserts" aria-pressed="false">Desserts</button>
+        <button class="tab" data-filter="all" aria-pressed="false">All</button>
+      </div>
+    </div>
+    <div class="cards" id="items"></div>
+  </section>
+  <!-- ===== 8. MENU | END ===== -->
+
+  <!-- ===== 9. GALLERY | START: 6 photos, caption slides up on hover. To swap a photo, change its file name in src and data-label ===== -->
+  <section class="gallery" id="gallery">
+    <p class="eyebrow reveal">Gallery</p>
+    <h2 class="reveal">Moments, cups and smiles</h2>
+    <div class="grid">
+      <figure class="ph reveal" data-label="images/gallery-2.jpg"><img src="images/gallery-2.jpg" width="800" height="450" alt="Inside the café with the neon sign" loading="lazy" onerror="this.remove()"><figcaption>Café &amp; Bakery, Karachi</figcaption></figure>
+      <figure class="ph reveal" data-label="images/gallery-1.jpg"><img src="images/gallery-1.jpg" width="400" height="400" alt="Croissant, iced latte and a coffee cup" loading="lazy" onerror="this.remove()"><figcaption>Croissant &amp; iced latte</figcaption></figure>
+      <figure class="ph reveal" data-label="images/gallery-3.jpg"><img src="images/gallery-3.jpg" width="400" height="400" alt="Glass counter with cakes, brownies and cookies" loading="lazy" onerror="this.remove()"><figcaption>The pastry counter</figcaption></figure>
+      <figure class="ph reveal" data-label="images/gallery-4.jpg"><img src="images/gallery-4.jpg" width="800" height="400" alt="Rack of freshly baked buns" loading="lazy" onerror="this.remove()"><figcaption>Fresh from the oven</figcaption></figure>
+      <figure class="ph reveal" data-label="images/gallery-5.jpg"><img src="images/gallery-5.jpg" width="800" height="400" alt="Hands holding a croissant and a takeaway cup" loading="lazy" onerror="this.remove()"><figcaption>Coffee to go</figcaption></figure>
+      <figure class="ph reveal" data-label="images/gallery-6.jpg"><img src="images/gallery-6.jpg" width="800" height="400" alt="Baked toast in a skillet on a wooden tray" loading="lazy" onerror="this.remove()"><figcaption>Cheesy baked toast</figcaption></figure>
+    </div>
+  </section>
+  <!-- ===== 9. GALLERY | END ===== -->
+
+  <!-- ===== 11. REVIEWS | START: one review picture at a time (pictures are added by script.js from the REVIEWS list) ===== -->
+  <section class="reviews" id="reviews">
+    <p class="eyebrow reveal">Reviews</p>
+    <h2 class="reveal">What our guests say</h2>
+    <div class="slider reveal">
+      <div id="quote" aria-live="polite"></div>
+      <div class="slider-ctl">
+        <button id="prev" aria-label="Previous review"><svg class="ic"><use href="#i-left"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button id="next" aria-label="Next review"><svg class="ic"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <!-- ===== 11. REVIEWS | END ===== -->
+
+  <!-- ===== 12. RESERVE | START: contact details + table booking form ===== -->
+  <section class="reserve" id="reserve">
+    <div class="reveal">
+      <p class="eyebrow">Reservations</p>
+      <h2>Book a table</h2>
+      <p>Tell us when you are coming and we will keep a seat warm for you.</p>
+      <ul class="info">
+        <li><svg class="ic"><use href="#i-pin"/></svg>Khayaban-e-Ittehad, Karachi</li>
+        <li><svg class="ic"><use href="#i-phone"/></svg>+92 300 0000000</li>
+        <li><svg class="ic"><use href="#i-mail"/></svg>hello@mochaandmoon.example</li>
+      </ul>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <label>Name<input name="name" autocomplete="name" placeholder="Your name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Date<input name="date" type="date" id="date" required></label>
+      <label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label class="full">Note (optional)<textarea name="note" rows="3" placeholder="Birthday, allergies, window seat..."></textarea></label>
+      <button class="btn btn-dark full" type="submit">Request booking</button>
+      <p id="formMsg" class="full" role="status"></p>
+    </form>
+  </section>
+  <!-- ===== 12. RESERVE | END ===== -->
+
+</main>
+
+<!-- ===== 13. FOOTER | START: logo, links, social icons, copyright ===== -->
+<footer class="site-footer">
+  <div><a class="logo" href="#home"><img class="logo-mark" src="images/logo-mark.png" alt="" width="40" height="40"><span class="logo-text">Mocha<span>&amp;</span>Moon</span></a><p>Small place, big happiness.</p></div>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#reserve">Reserve</a></nav>
+  <div class="social"><a href="#" aria-label="Facebook"><svg class="ic"><use href="#i-fb"/></svg></a><a href="#" aria-label="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a><a href="#" aria-label="X"><svg class="ic"><use href="#i-x"/></svg></a></div>
+  <small>&copy; 2026 Mocha &amp; Moon. Built for DecodeLabs Project 1.</small>
+</footer>
+<!-- ===== 13. FOOTER | END ===== -->
+
+<!-- ===== 14. IMAGE EDITOR + TOAST | START: bottom-left button to change any picture from the browser. To remove this feature, delete this block and the "IMAGE EDITOR" part of script.js ===== -->
+<div class="editor">
+  <button type="button" id="editBtn" aria-pressed="false">Edit images</button>
+  <span class="hint">Click any picture to replace it</span>
+  <button type="button" id="resetBtn" class="reset">Reset</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<!-- ===== 14. IMAGE EDITOR + TOAST | END ===== -->
+
+<script src="script.js"></script>
+</body>
+</html>
