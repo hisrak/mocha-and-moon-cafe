@@ -11,9 +11,17 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Responsive](https://img.shields.io/badge/Responsive-Mobile%20First-A5856F)
 
-[🔗 **Live Demo**](https://hisrak.github.io/mocha-and-moon-cafe/) · [💻 **Source Code**](https://github.com/hisrak/mocha-and-moon-cafe)
+[![Live on Vercel](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://mocha-and-moon-cafe.vercel.app/)
+
+[🔗 **Live Demo**](https://mocha-and-moon-cafe.vercel.app/) · [💻 **Source Code**](https://github.com/hisrak/mocha-and-moon-cafe)
 
 </div>
+
+---
+
+## 📑 Contents
+
+[About](#-about) · [Preview](#-preview) · [Features](#-features) · [Built With](#-built-with) · [Project Structure](#-project-structure) · [Run Locally](#-run-it-locally) · [Customise](#-customise-it) · [Deployment](#-deployment) · [Accessibility](#-accessibility-and-performance) · [What I Learned](#-what-i-learned) · [Author](#-author)
 
 ---
 
@@ -42,7 +50,7 @@ Mocha & Moon is a fictional late-night café in Karachi. I built this website fo
 - 🖌️ **Image editor:** an "Edit images" button lets you replace any picture from the browser (saved in that browser only)
 - 🎞️ **Hover effects and scroll animations** everywhere, with a calm version for people who prefer reduced motion
 
-## 🛠️ Built With
+## 🧰 Built With
 
 | Part | What is used |
 | --- | --- |
@@ -90,10 +98,19 @@ Then open `index.html` in your browser. No install or build step is needed.
 - **Name, address, phone, email:** search for them in `index.html`.
 - **Remove the image editor:** delete the `IMAGE EDITOR` block in `index.html` and section 9 in `script.js`.
 
-## 🌐 Deploy For Free
+## 🌐 Deployment
 
-- **GitHub Pages:** go to Settings, then Pages, choose the `main` branch and the `/ (root)` folder, and save.
-- **Netlify:** drag the whole project folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
+The site is live on **Vercel**: [mocha-and-moon-cafe.vercel.app](https://mocha-and-moon-cafe.vercel.app/)
+
+To deploy your own copy:
+
+1. Push the project to a GitHub repository.
+2. Go to [vercel.com](https://vercel.com), choose **Add New, Project**, and import the repository.
+3. Leave the build settings empty (it is a static site) and click **Deploy**.
+
+Every time you `git push`, Vercel updates the live site automatically.
+
+Other free options: **GitHub Pages** (Settings, Pages, `main`, `/ (root)`) or **Netlify** (drag the folder onto [app.netlify.com/drop](https://app.netlify.com/drop)).
 
 ## ♿ Accessibility And Performance
 
@@ -117,7 +134,7 @@ Then open `index.html` in your browser. No install or build step is needed.
 - The café name, address and contact details are made up for this project.
 - Photos were provided by the author for this project.
 
-## 👩‍💻 Author
+## 👤 Author
 
 **Hisra Khan**, Software Engineering student at Aptech Computer Education, Karachi.
 Built during the DecodeLabs Full Stack Development internship (2026).
